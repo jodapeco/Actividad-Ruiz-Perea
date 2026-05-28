@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Builder Wireframe</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="top-frame">
+            <h1>Character Builder</h1>
+            <nav class="split-nav" aria-label="Selector de panel">
+                <span>LEFT</span>
+                <span class="nav-arrows">&gt; &lt;</span>
+                <span>RIGHT</span>
+            </nav>
+        </header>
+
+        <section class="workspace" aria-label="Constructor de personaje">
+            <article class="panel configuration-panel">
+                <h2>Configuration</h2>
+
+                <form id="component-form" class="component-form">
+                    <label class="field-row" for="slot">
+                        <span>Select Category:</span>
+                        <select id="slot" name="slot" required>
+                            <option value="A">HEAD - Slot A</option>
+                            <option value="B" selected>TORSO - Slot B</option>
+                            <option value="C">LEFT ARM - Slot C</option>
+                            <option value="D">RIGHT ARM - Slot D</option>
+                            <option value="E">LEGS - Slot E</option>
+                        </select>
+                    </label>
+
+                    <label class="field-row" for="name">
+                        <span>Item Name:</span>
+                        <input id="name" name="name" type="text" value="CYBER_JACKET_L2" maxlength="32" required>
+                    </label>
+
+                    <label class="field-row" for="component-type">
+                        <span>Type:</span>
+                        <select id="component-type" name="componentType" required>
+                            <option value="biomecanico" selected>COMPONENTE_BIOMECANICO</option>
+                            <option value="neurodigital">COMPONENTE_NEURODIGITAL</option>
+                        </select>
+                    </label>
+
+                    <label class="field-row" for="rarity">
+                        <span>Rarity:</span>
+                        <select id="rarity" name="rarity" required>
+                            <option value="COMMON">COMMON</option>
+                            <option value="RARE" selected>RARE</option>
+                            <option value="EPIC">EPIC</option>
+                        </select>
+                    </label>
+
+                    <div class="number-grid">
+                        <label for="humanity-cost">
+                            <span>Humanity Cost:</span>
+                            <input id="humanity-cost" name="humanityCost" type="number" value="12" min="0" max="100" required>
+                        </label>
+
+                        <label for="power">
+                            <span>Power:</span>
+                            <input id="power" name="power" type="number" value="75" min="1" max="999" required>
+                        </label>
+                    </div>
+
+                    <div id="dynamic-field" class="field-row">
+                        <label for="resistance">Resistance:</label>
+                        <input id="resistance" name="resistance" type="number" value="40" min="1" max="100">
+                    </div>
+
+                    <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+
+                    <button type="submit">Configure Part</button>
+                </form>
+
+                <footer class="stats-row">
+                    <section>
+                        <h3>Installed Implants</h3>
+                        <p id="installed-list">[List: CYBER_JACKET_L2, CARGO_PANTS]</p>
+                    </section>
+
+                    <section>
+                        <h3>Humanity</h3>
+                        <p id="humanity-label">Humanity [Bar: 88/100]</p>
+                        <div class="humanity-track" role="meter" aria-label="Humanidad restante" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88">
+                            <span id="humanity-bar"></span>
+                        </div>
+                    </section>
+                </footer>
+            </article>
+
+            <article class="panel assembly-panel">
+                <h2>Assembly</h2>
+
+                <div class="assembly-stage">
+                    <div class="character-grid" aria-label="Módulo visual de ensamblaje">
+                        <div class="body-part head" data-slot-shape="A" title="Slot A"></div>
+                        <div class="body-part neck"></div>
+                        <div class="body-part torso equipped" data-slot-shape="B" title="Slot B"></div>
+                        <div class="body-part left-arm" data-slot-shape="C" title="Slot C"></div>
+                        <div class="body-part right-arm" data-slot-shape="D" title="Slot D"></div>
+                        <div class="body-part hips"></div>
+                        <div class="body-part left-leg equipped" data-slot-shape="E" title="Slot E"></div>
+                        <div class="body-part right-leg equipped" data-slot-shape="E" title="Slot E"></div>
+                        <div class="body-part left-foot equipped"></div>
+                        <div class="body-part right-foot equipped"></div>
+                    </div>
+
+                    <aside class="slot-callouts" aria-label="Estado de ranuras">
+                        <div class="callout callout-head" data-slot-card="A">
+                            <span>HEAD</span>
+                            <strong>[OPEN]</strong>
+                        </div>
+                        <div class="callout callout-torso equipped" data-slot-card="B">
+                            <span>TORSO</span>
+                            <strong>[EQUIPPED: CYBER_JACKET_L2]</strong>
+                        </div>
+                        <div class="callout callout-left" data-slot-card="C">
+                            <span>LEFT ARM</span>
+                            <strong>[OPEN]</strong>
+                        </div>
+                        <div class="callout callout-right" data-slot-card="D">
+                            <span>RIGHT ARM</span>
+                            <strong>[OPEN]</strong>
+                        </div>
+                        <div class="callout callout-legs equipped" data-slot-card="E">
+                            <span>LEGS</span>
+                            <strong>[EQUIPPED: CARGO_PANTS]</strong>
+                        </div>
+                    </aside>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="js/ui.js"></script>
+</body>
+</html>
