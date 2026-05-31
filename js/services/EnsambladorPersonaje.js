@@ -1,43 +1,41 @@
 export class EnsambladorPersonaje {
-    // Atributos privados invisibles desde el exterior
-    #componentesPorSlot;
-    #humanidadMaxima;
 
-    constructor(componentesIniciales = [], humanidadMaxima = 100) {
-        this.#componentesPorSlot = new Map();
-        this.#humanidadMaxima = humanidadMaxima;
-        componentesIniciales.forEach((componente) => this.equipar(componente));
-    }
+    #componentesPorSlot = {};
+    #humanidadMaxima = 100;
 
-    equipar(componente) {
-        const costoActual = this.#componentesPorSlot.get(componente.slot)?.costoHumanidad ?? 0;
-        const costoPropuesto = this.costoHumanidadTotal - costoActual + componente.costoHumanidad;
-
-        if (costoPropuesto > this.#humanidadMaxima) {
-            throw new Error("No hay humanidad suficiente para instalar ese componente.");
-        }
-
-        this.#componentesPorSlot.set(componente.slot, componente);
-        return componente.activarMecanismo();
-    }
-
-    obtener(slot) {
-        return this.#componentesPorSlot.get(slot) ?? null;
-    }
-
-    get componentes() {
-        return Array.from(this.#componentesPorSlot.values());
-    }
-
-    get costoHumanidadTotal() {
-        return this.componentes.reduce((total, componente) => total + componente.costoHumanidad, 0);
+    constructor(componentesIniciales = []) {
+        componentesIniciales.forEach(componente => {
+        this.equipar(componente);
+        });
     }
 
     get humanidadRestante() {
-        return this.#humanidadMaxima - this.costoHumanidadTotal;
+        const costoTotal = Object.values(this.#componentesPorSlot).reduce(
+        (acumulador, comp) => acumulador + comp.costoHumanidad, 
+        0
+        );
+        return Math.max(0, this.#humanidadMaxima - costoTotal);
     }
 
-    get humanidadMaxima() {
-        return this.#humanidadMaxima;
+    get componentes() {
+        return Object.values(this.#componentesPorSlot);
+    }
+
+    obtener(slot) {
+        return this.#componentesPorSlot[slot] || null;
+    }
+
+    equipar(nuevoComponente) {
+    
+        if (this.humanidadRestante - nuevoComponente.costoHumanidad < 0) {
+        throw new Error("Psicosis cibernética inminente: ¡No te queda suficiente humanidad para este implante!");
+        }
+        this.#componentesPorSlot[nuevoComponente.slot] = nuevoComponente;
+    }
+
+    desinstalar(slot) {
+        if (this.#componentesPorSlot[slot]) {
+        delete this.#componentesPorSlot[slot];
+        }
     }
 }
