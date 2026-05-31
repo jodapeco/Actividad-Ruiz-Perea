@@ -1,7 +1,8 @@
 export class ComponenteCuerpo {
+        // Definición de reglas estáticas inmutables del dominio
     static slotsPermitidos = ["A", "B", "C", "D", "E"];
     static rarezasPermitidas = ["COMMON", "RARE", "EPIC"];
-
+      // Atributos protegidos por diseño (almacenados como propiedades públicas pero validados)
     #nombre;
     #slot;
     #rareza;

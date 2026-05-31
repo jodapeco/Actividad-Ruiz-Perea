@@ -68,9 +68,12 @@ function actualizarCampoEspecial() {
 }
 
 function actualizarRanuras() {
+    // Consulta en el modelo de dominio encapsulado si existe un implante activo
     Object.keys(slotNombres).forEach((slot) => {
         const componente = ensamblador.obtener(slot);
+        // Elemento DOM: Tarjeta de llamada de información lateral (Callout Card)
         const tarjeta = document.querySelector(`[data-slot-card="${slot}"]`);
+         // Elementos DOM: Secciones de la silueta anatómica afectadas (pueden ser múltiples, p.ej. en LEGS)
         const formas = document.querySelectorAll(`[data-slot-shape="${slot}"]`);
 
         tarjeta.classList.toggle("equipped", Boolean(componente));

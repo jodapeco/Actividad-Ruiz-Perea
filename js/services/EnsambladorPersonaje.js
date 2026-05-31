@@ -1,4 +1,5 @@
 export class EnsambladorPersonaje {
+    // Atributos privados invisibles desde el exterior
     #componentesPorSlot;
     #humanidadMaxima;
 
